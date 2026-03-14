@@ -1,0 +1,123 @@
+import React, { useState } from "react";
+
+function StudentManager() {
+
+  const [students, setStudents] = useState([
+    { id: 1, name: "Preet", course: "React" },
+    { id: 2, name: "Rahul", course: "Java" },
+    { id: 3, name: "Anita", course: "Python" },
+    { id: 4, name: "Kiran", course: "AI" },
+    { id: 5, name: "Ravi", course: "Data Science" }
+  ]);
+
+  const [newStudent, setNewStudent] = useState({
+    id: "",
+    name: "",
+    course: ""
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setNewStudent({
+      ...newStudent,
+      [name]: value
+    });
+  };
+
+  const addStudent = () => {
+    setStudents([...students, newStudent]);
+
+    setNewStudent({
+      id: "",
+      name: "",
+      course: ""
+    });
+  };
+
+  const deleteStudent = (id) => {
+    const updatedStudents = students.filter(
+      student => student.id !== id
+    );
+
+    setStudents(updatedStudents);
+  };
+
+  return (
+    <div>
+
+      <h2>Student Manager</h2>
+
+      <input
+        type="number"
+        name="id"
+        placeholder="Enter ID"
+        value={newStudent.id}
+        onChange={handleChange}
+      />
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter Name"
+        value={newStudent.name}
+        onChange={handleChange}
+      />
+
+      <input
+        type="text"
+        name="course"
+        placeholder="Enter Course"
+        value={newStudent.course}
+        onChange={handleChange}
+      />
+
+      <button onClick={addStudent}>
+        Add Student
+      </button>
+
+      <h3>Student List</h3>
+
+      {students.length === 0 ? (
+        <p>No students available</p>
+      ) : (
+        <table border="1">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {students.map((student) => (
+              <tr key={student.id}>
+                <td>{student.id}</td>
+                <td>{student.name}</td>
+                <td>{student.course}</td>
+
+                <td>
+                  <button
+                    onClick={() => deleteStudent(student.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+            ))}
+
+          </tbody>
+
+        </table>
+      )}
+
+    </div>
+  );
+}
+
+export default StudentManager;
